@@ -9,7 +9,7 @@
 .console{display:flex;flex-direction:column;min-height:0;border:1px solid #503576;border-radius:9px;overflow:hidden}
 .consolehead{padding:11px 15px;justify-content:space-between;color:var(--accent);border-bottom:1px solid var(--stroke)}
 .consolehead button,.commands button{color:#c9bfde;padding:4px 10px;text-transform:uppercase;font-size:13px}
-#terminal [aria-pressed=true]{color:var(--bg);background:var(--accent);font-weight:bold;border-radius:4px}
+#terminal button[aria-pressed=true]{color:var(--bg);background:var(--accent);font-weight:bold;border-radius:4px}
 .transcript{flex:1;overflow:auto;padding:20px;scrollbar-width:thin}
 .splash{padding:16px 0 20px;display:flex;align-items:center;justify-content:space-around;border-block:5px double #8251ca}
 .splash h1{font-size:clamp(12px,1.45vw,20px)}
