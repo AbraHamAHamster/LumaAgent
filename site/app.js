@@ -53,7 +53,7 @@ function build(){
   for(const [i,[label,note,categories]] of groups.entries()){
     const names=files.filter(f=>categories.includes(f.group)).map(f=>f.name)
     const parts=pieces.filter(p=>names.includes(p.file))
-    $('#pieces').insertAdjacentHTML('beforeend','<div class="groupHead"><strong>'+label+'</strong><b id="g'+i+'"></b><span>'+note+'</span></div><div class="tiles">'+parts.map(p=>'<button class="piece" id="piece'+p.id+'" data-id="'+p.id+'"></button>').join('')+'</div>')
+    $('#pieces').insertAdjacentHTML('beforeend','<div class="groupHead"><strong>'+label+'</strong><b id="g'+i+'"></b><span>'+note+'</span></div><div class="tiles">'+parts.map((p,j)=>'<button class="piece" style="--mix:'+Math.round((j/Math.max(1,parts.length-1))**1.85*100)+'%" id="piece'+p.id+'" data-id="'+p.id+'"></button>').join('')+'</div>')
     groups[i][3]=parts.map(p=>p.id-1)
   }
   for(const b of document.querySelectorAll('.piece')){
