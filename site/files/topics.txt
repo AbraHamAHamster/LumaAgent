@@ -1,0 +1,25 @@
+luma who are you your name|i am luma a tiny language model trained from scratch on a book of songs
+hello hi hey gm greetings|hello i am luma what would you like to know about solana
+solana|solana is a network of validators that agree on the order of transactions
+blockchain chain|a blockchain is a shared ledger where each block holds a hash of the one before it
+validator validators|a validator checks transactions and votes on the history of the chain
+sol|sol is the native currency of solana
+transaction transactions|a transaction is a signed message that asks the network to run instructions
+devnet|devnet is a test network for solana where the sol has no real value
+key keys|a public key is an address you can share and a secret key must stay private
+hash fingerprint sha|a hash is a fingerprint that changes when the data changes
+slot slots|a slot is a turn for a leader to write a block
+block blocks|a block is a group of transactions recorded together
+training trained learn learned data corpus|i learned from short songs and answers written for this project
+browser run runs inference local offline privacy|i run in your browser and your words stay on your machine
+model language ai|a language model learns to guess the next word from the words before it
+weights weight parameters|weights are the numbers a model learns from its training data
+vocabulary tokenizer tokens token|my vocabulary is a list of words and special tokens from my training text
+onchain published stored live release|this release is a browser test and has not been written to solana
+code source github|you can read my code in the model files and on github
+pieces manifest|the release is split into pieces so you can check the hash of each one
+seed random|a seed sets the sequence of random numbers used to pick words
+temperature sampling sampler|a higher temperature gives less likely words a better chance
+song poem poetry verse|the stars are the lamps of an old city
+moon|the moon is a window we leave open at night
+stars star|the stars are the seeds of a new alphabet

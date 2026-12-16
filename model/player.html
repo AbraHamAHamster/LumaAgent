@@ -1,0 +1,30 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Luma · Offline player</title>
+<style>
+body{max-width:36rem;background:#0b0c15;color:#eef2ff;margin:12vh auto;font:17px/1.6 system-ui;padding:1em}h1,output{color:#69ffd2}input,button{font:inherit;padding:.6em;background:#1b1d2e;color:white;border:1px solid #667;border-radius:6px;max-width:90%;margin:.3em 0}button{background:#69ffd2;color:black;cursor:pointer}output{display:block;margin:1em 0;font-size:1.4em}
+</style>
+<h1>LUMA_</h1>
+<p>Open the verified weights.bin and vocab.txt together to run Luma offline. Files stay in this browser.</p>
+<input type=file multiple id=files aria-label="Select weights and vocabulary">
+<p id=info></p>
+<form><input id=prompt aria-label="Starting words" value="the moon" maxlength="80"><button disabled>Complete</button></form>
+<output></output>
+<script>
+/*ENGINE*/
+let model
+const $=s=>document.querySelector(s)
+$('#files').onchange=async e=>{
+  const files=Array.from(e.target.files)
+  $('button').disabled=true
+  try {
+    model=loadModel(new Uint8Array(await files.find(f=>f.name==='weights.bin').arrayBuffer()),await files.find(f=>f.name==='vocab.txt').text())
+    $('#info').textContent=model.parameters+' parameters loaded'
+    $('button').disabled=false
+  }catch{$('#info').textContent='Select both weights.bin and vocab.txt from the model folder.'}
+}
+$('form').onsubmit=e=>{
+  e.preventDefault()
+  const prompt=$('#prompt').value.trim()
+  $('output').textContent=prompt+' '+model.complete(prompt)+'.'
+}
+</script></html>

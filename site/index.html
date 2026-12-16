@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LUMA · Solana tracker</title>
+<meta name="description" content="Run LUMA in your browser, explore the training text and code, and verify all 65 pieces of the release.">
+<meta name="theme-color" content="#0b0b0b">
+<meta property="og:title" content="LUMA · Solana tracker">
+<meta property="og:description" content="A language model trained from scratch. 65 pieces. Runs in your browser.">
+<meta property="og:image" content="https://raw.githubusercontent.com/AbraHamAHamster/LUMA-/main/site/card.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/icon.svg">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/terminal.css">
+<script type="module" src="/app.js"></script>
+</head>
+<body>
+<div class="shell">
+<header>
+  <div class="rule" aria-hidden="true"></div>
+  <div class="mast">
+    <h1 aria-label="LUMA"><span aria-hidden="true">    __    __  ____  ______
+   / /   / / / /  |/  /   |
+  / /   / / / / /|_/ / /| |
+ / /___/ /_/ / /  / / ___ |
+/_____/\____/_/  /_/_/  |_|</span></h1>
+    <div class="headinfo">
+      <div class="title"><strong>Solana</strong> Tracker</div>
+      <div class="chain"><span class="dot"></span><a href="https://explorer.solana.com" target="_blank" rel="noopener">Mainnet</a> <b id="slot">Reading slot…</b> <span id="age"></span></div>
+      <button class="walletlink" data-open="wallet">[ Connect wallet ]</button>
+    </div>
+  </div>
+  <div class="rule back" aria-hidden="true"></div>
+  <div class="nfo">
+    <div><h2><b>LUMA</b></h2>
+      <dl><dt>release</dt><dd>LUMA / v1</dd>
+        <dt>network</dt><dd>Solana Mainnet</dd>
+        <dt>source</dt><dd><a href="https://github.com/AbraHamAHamster/LUMA-" target="_blank" rel="noopener">AbraHamAHamster/LUMA-</a></dd>
+      </dl>
+    </div>
+    <div><h2><b>training notes</b></h2>
+      <p>14,893 parameters, 401 tokens, 8-bit weights. Trained from scratch on 218 lines of verse and 25 short answers. No external model or inference API.</p>
+    </div>
+  </div>
+</header>
+<main>
+  <p class="lead">LUMA is a small language model for Solana. Its weights, training texts, code, tests, and browser runner fit into 65 pieces. This page checks each piece against its SHA-256 hash. Select a square to see what it holds.</p>
+  <section class="box summary" aria-label="Release progress">
+    <div class="tally">
+      <div><strong id="done">0</strong> of 65</div>
+      <span id="units">pieces verified locally</span>
+    </div>
+    <div class="release">
+      <h2 id="status" aria-live="polite">Checking the release</h2>
+      <p id="detail">Your browser is verifying the packed files. LUMA has not been published to Solana Mainnet.</p>
+      <div class="actions">
+        <button data-open="runner" class="mainlink">Open LUMA</button>
+        <button data-open="wallet" id="fund">My wallet</button>
+        <button data-open="manifest">The manifest</button>
+        <button id="replay">Check again</button>
+      </div>
+    </div>
+    <div class="meter"><div role="progressbar" aria-label="Verified bytes" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div></div></div><span id="size">Loading release…</span></div>
+  </section>
+  <section class="box grid" aria-labelledby="piecesTitle">
+    <h2 id="piecesTitle">The 65 pieces</h2>
+    <div class="legend">
+      <span><i></i><span id="queuedLabel">pending</span> <b id="pending">65</b></span>
+      <span><i class="wait"></i><span id="checkLabel">checking</span> <b id="checking">0</b></span>
+      <span><i class="done"></i><span id="doneLabel">verified</span> <b id="verified">0</b></span>
+    </div>
+    <div id="pieces"></div>
+    <div id="selection" aria-live="polite">Pick a box to see its file, size, hash, and publication status.</div>
+  </section>
+  <section class="box prose">
+    <h2>How it works</h2>
+    <ol>
+      <li>Open LUMA to chat about 25 topics or switch to Raw to complete a line of verse. The model runs in this tab.</li>
+      <li>Each square holds part of a compressed file. Your browser checks the pieces and verifies the model files again before inference.</li>
+      <li>The Mainnet slot is a live network reading. Local checks do not count as Solana transactions.</li>
+      <li>Wallet connections are optional. Receive SOL at your own address through Phantom or Solflare. LUMA cannot spend your funds.</li>
+    </ol>
+  </section>
+  <section class="box files">
+    <h2>Every file, in release order</h2>
+    <table><thead><tr><th>Pieces</th><th>File</th><th>Contents</th><th>Bytes</th></tr></thead><tbody id="filelist"></tbody></table>
+    <div class="actions"><a href="https://github.com/AbraHamAHamster/LUMA-/archive/refs/heads/main.zip">Download the full project</a><a href="/files/run.html" download>Offline runner</a></div>
+  </section>
+</main>
+<footer><div class="end">--[ EOF ]--</div><p>Network data via PublicNode for <a href="https://explorer.solana.com/" target="_blank" rel="noopener">Solana Mainnet</a>. Model inference and verification run locally.</p></footer>
+</div>
+<dialog id="terminal" aria-label="LUMA terminal"></dialog>
+<dialog id="info" aria-labelledby="title">
+ <div class="dialoghead"><h2 id="title"></h2><button class="close" aria-label="Close">[ close ]</button></div>
+ <div id="content"></div>
+</dialog>
+<div id="tip" hidden></div>
+<noscript>Enable JavaScript to verify the release and run LUMA.</noscript>
+</body></html>
