@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.env*
+*.pages
+*.pem
+*keypair*.json
+*dev-key*.json
+*.log
+.DS_Store
