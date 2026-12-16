@@ -34,10 +34,22 @@ h1,h2,p,dl,dd{margin:0}
 }
 .rule.back{transform:rotate(180deg)}
 .mast,.title,.chain,.dialoghead,.actions,.legend,.legend>span,.groupHead,.detail,.walletrow{display:flex;align-items:center}
-.mast{justify-content:space-between;gap:20px;padding:21px 0 26px}
+.mast{position:relative;justify-content:space-between;gap:20px;padding:10px 0 22px}
 h1{white-space:pre;font:600 clamp(15px,2.17vw,22px)/1.16 var(--mono);flex:none;letter-spacing:.01em;filter:drop-shadow(1px 2px 0 #39205c) drop-shadow(0 0 9px #9945ff66)}
 h1>span{display:block;background:linear-gradient(165deg,#e7d8ff 7%,#bc86ff 28%,#9945ff 57%,#7190ff 78%,#37f0b3 95%);color:transparent;background-clip:text}
 .headinfo{text-align:right;min-width:0}
+.socials{display:flex;justify-content:flex-end;align-items:center;gap:13px;margin-bottom:7px}
+.socials a{display:inline-flex;align-items:center;gap:7px;min-height:36px;font:13px var(--mono);text-decoration:none;color:var(--paper)}
+.socials a:hover,.socials a:focus-visible{color:var(--mint)}
+.socials svg{width:16px;height:16px;fill:var(--accent)}
+.socials a:hover svg,.socials a:focus-visible svg{fill:currentColor}
+.socials:before{content:"";height:14px;width:1px;background:var(--rule);order:1}
+.socials a:last-child{order:2}
+@media(max-width:700px){
+  .mast{padding-top:49px}
+  .socials{position:absolute;top:1px;right:0;margin:0}
+  .socials a{min-height:44px}
+}
 .title,h2,.end,.groupHead strong{font:600 12px/1.5 var(--mono);text-transform:uppercase;letter-spacing:.14em}
 .title{justify-content:end;gap:16px;align-items:baseline;color:var(--soft)}
 .solmark{width:24px;height:20px;margin-right:-6px;align-self:center;flex:none}
